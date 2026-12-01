@@ -11,7 +11,7 @@ export default function Preview ({ stream, startCamera }: PreviewParams): JSX.El
 
     const startPrompt = (
         <button className='Prompt' onClick={startCamera}>
-            {Translations.CAMERA.Buttons.PROMPT}
+            {Translations.Camera.Buttons.PROMPT}
         </button>
     );
 

@@ -34,13 +34,13 @@ export default function Camera ({ setCompletion }: CommonParams): JSX.Element {
         <div className='Camera'>
             <Preview stream={stream} startCamera={startCamera} />
             <button className='Good' onClick={() => setCompletion(States.PASSED)}>
-                {Translations.CAMERA.Buttons.GOOD}
+                {Translations.Camera.Buttons.GOOD}
             </button>
             <button className='Bad' onClick={() => setCompletion(States.FAILED)}>
-                {Translations.CAMERA.Buttons.BAD}
+                {Translations.Camera.Buttons.BAD}
             </button>
             <button className='Stop' onClick={stopCamera} disabled={!stream}>
-                {Translations.CAMERA.Buttons.STOP}
+                {Translations.Camera.Buttons.STOP}
             </button>
         </div>
     );

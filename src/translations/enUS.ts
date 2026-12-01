@@ -3,11 +3,12 @@
 // future, should the need arise.
 
 const Translations = {
-    AUDIO: {
-        Name: 'Audio',
+    Audio: {
+        NAME: 'Audio',
+        CONSENT_PROMPT: 'Click to allow access to microphone',
     },
-    CAMERA: {
-        Name: 'Camera',
+    Camera: {
+        NAME: 'Camera',
         Buttons: {
             STOP: 'Stop Camera',
             GOOD: 'Looks good',
@@ -16,15 +17,15 @@ const Translations = {
             PROMPT: 'Allow access to your camera',
         },
     },
-    DRIVERS: {
-        Name: 'Drivers',
+    Drivers: {
+        NAME: 'Drivers',
         Buttons: {
             BRIDGE: 'Download Lenovo Service Bridge',
             PCSUPPORT: 'Open Lenovo Support',
         },
     },
-    KEYBOARD: {
-        Name: 'Keyboard',
+    Keyboard: {
+        NAME: 'Keyboard',
     },
 } as const;
 

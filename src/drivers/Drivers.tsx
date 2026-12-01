@@ -24,14 +24,14 @@ export default function Drivers ({ setCompletion }: CommonParams): JSX.Element {
                 href={Links.SERVICE_BRIDGE}
                 onClick={() => handleClick('bridge')}
             >
-                {Translations.DRIVERS.Buttons.BRIDGE}
+                {Translations.Drivers.Buttons.BRIDGE}
             </a>
             <a
                 className={`PCSupport button ${clicked.bridge ? (clicked.support ? 'clicked' : 'cta') : 'disabled'}`}
                 href={Links.PCSUPPORT}
                 onClick={() => handleClick('support')}
             >
-                {Translations.DRIVERS.Buttons.PCSUPPORT}
+                {Translations.Drivers.Buttons.PCSUPPORT}
             </a>
         </div>
     );
