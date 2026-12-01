@@ -5,7 +5,13 @@
 const Translations = {
     Audio: {
         NAME: 'Audio',
-        CONSENT_PROMPT: 'Click to allow access to microphone',
+        ConsentPrompt: {
+            DESCRIPTION: `Access to your microphone is needed to perform automatic speaker testing, and for any tests involving the microphone. All tests are performed locally, and no data is shared.`,
+            Buttons: {
+                ALLOW: 'Allow',
+                DENY: 'Deny',
+            },
+        },
     },
     Camera: {
         NAME: 'Camera',
