@@ -1,8 +1,8 @@
 export interface Completion {
-    AUDIO: CompletionValue;
-    CAMERA: CompletionValue;
-    DRIVERS: CompletionValue;
-    KEYBOARD: CompletionValue;
+    Audio: CompletionValue;
+    Camera: CompletionValue;
+    Drivers: CompletionValue;
+    Keyboard: CompletionValue;
 }
 
 interface CompletionValue {
@@ -10,10 +10,10 @@ interface CompletionValue {
 }
 
 export const Sections = {
-    AUDIO: 'AUDIO',
-    CAMERA: 'CAMERA',
-    DRIVERS: 'DRIVERS',
-    KEYBOARD: 'KEYBOARD',
+    Audio: 'Audio',
+    Camera: 'Camera',
+    Drivers: 'Drivers',
+    Keyboard: 'Keyboard',
 } as const;
 
 export const States = {

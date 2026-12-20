@@ -10,7 +10,7 @@ export default function Header ({ completion }: HeaderParams): JSX.Element {
 
         states.push(
             <div className={`Section ${section}`}>
-                {Translations[section].Name}
+                {Translations[section].NAME}
                 <span className={sectionCompletion.state} />
             </div>,
         );

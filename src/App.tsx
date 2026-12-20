@@ -24,19 +24,19 @@ export default function App (): JSX.Element {
                 Hello World
             </h1>
             <Header completion={completion} />
-            <Keyboard setCompletion={setXCompletionFunc(Sections.KEYBOARD)} />
+            <Keyboard setCompletion={setXCompletionFunc(Sections.Keyboard)} />
             <Audio />
-            <Camera setCompletion={setXCompletionFunc(Sections.CAMERA)} />
-            <Drivers setCompletion={setXCompletionFunc(Sections.DRIVERS)} />
+            <Camera setCompletion={setXCompletionFunc(Sections.Camera)} />
+            <Drivers setCompletion={setXCompletionFunc(Sections.Drivers)} />
         </>
     );
 }
 
 const initCompletion: Completion = {
-    AUDIO: { state: States.UNKNOWN },
-    CAMERA: { state: States.UNKNOWN },
-    DRIVERS: { state: States.UNKNOWN },
-    KEYBOARD: { state: States.UNKNOWN },
+    Audio: { state: States.UNKNOWN },
+    Camera: { state: States.UNKNOWN },
+    Drivers: { state: States.UNKNOWN },
+    Keyboard: { state: States.UNKNOWN },
 };
 
 export interface CommonParams {
