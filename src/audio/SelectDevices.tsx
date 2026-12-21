@@ -18,8 +18,38 @@ export default function Test ({ automatic, selections }: SelectDevicesParams): J
         <div className='SelectDevices'>
             <label>
                 Laptop Speakers
-                <select value={selections.laptop.speaker.value.deviceId} onChange={event => selections.laptop.speaker.set(devices.current[event.target.value])} />
+                <select
+                    value={selections.laptop.speaker.value.deviceId}
+                    onChange={event => selections.laptop.speaker.set(devices.current[event.target.value])}
+                />
             </label>
+            {automatic
+                && (
+                    <label>
+                        Laptop Microphone
+                        <select
+                            value={selections.laptop.microphone.value.deviceId}
+                            onChange={event => selections.laptop.microphone.set(devices.current[event.target.value])}
+                        />
+                    </label>
+                )}
+            <label>
+                Headset Speakers
+                <select
+                    value={selections.headset.speaker.value.deviceId}
+                    onChange={event => selections.headset.speaker.set(devices.current[event.target.value])}
+                />
+            </label>
+            {automatic
+                && (
+                    <label>
+                        Headset Microphone
+                        <select
+                            value={selections.headset.microphone.value.deviceId}
+                            onChange={event => selections.headset.microphone.set(devices.current[event.target.value])}
+                        />
+                    </label>
+                )}
         </div>
     );
 }
