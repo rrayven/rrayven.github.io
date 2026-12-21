@@ -25,7 +25,7 @@ export default function App (): JSX.Element {
             </h1>
             <Header completion={completion} />
             <Keyboard setCompletion={setXCompletionFunc(Sections.Keyboard)} />
-            <Audio />
+            <Audio setCompletion={setXCompletionFunc(Sections.Audio)} />
             <Camera setCompletion={setXCompletionFunc(Sections.Camera)} />
             <Drivers setCompletion={setXCompletionFunc(Sections.Drivers)} />
         </>

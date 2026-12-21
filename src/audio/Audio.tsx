@@ -1,7 +1,9 @@
 import { useRef, useState, type JSX } from 'react';
 import ConsentPrompt from './ConsentPrompt';
+import type { CommonParams } from '../App';
 
-export default function Audio (): JSX.Element {
+export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
+    console.log(setCompletion);
     const [consented, setConsented] = useState<boolean | null>(null);
     const stream = useRef<MediaStream>(null);
 
@@ -22,6 +24,8 @@ export default function Audio (): JSX.Element {
             {consented === null && (
                 <ConsentPrompt deny={deny} getConsent={getConsent} />
             )}
+            <SelectDevices consented={consented} />
+            <Test consented={consented} stream={stream} />
         </div>
     );
 }

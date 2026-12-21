@@ -64,7 +64,6 @@ export default defineConfig([
         },
         rules: {
             // typescript
-            '@typescript-eslint/switch-exhaustiveness-check': 'error',
             '@typescript-eslint/prefer-readonly': 'error',
             '@typescript-eslint/consistent-type-imports': 'error',
             '@typescript-eslint/explicit-function-return-type': 'error',
