@@ -1,6 +1,8 @@
 import { useRef, useState, type JSX } from 'react';
-import ConsentPrompt from './ConsentPrompt';
 import type { CommonParams } from '../App';
+import ConsentPrompt from './ConsentPrompt';
+import SmartTest from './SmartTest';
+import BasicTest from './SmartTest';
 
 export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
     console.log(setCompletion);
@@ -24,8 +26,7 @@ export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
             {consented === null && (
                 <ConsentPrompt deny={deny} getConsent={getConsent} />
             )}
-            <SelectDevices consented={consented} />
-            <Test consented={consented} stream={stream} />
+            {consented ? <SmartTest setCompletion={setCompletion} /> : <BasicTest setCompletion={setCompletion} />}
         </div>
     );
 }

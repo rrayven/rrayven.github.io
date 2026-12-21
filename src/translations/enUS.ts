@@ -4,6 +4,7 @@
 
 const Translations = {
     Audio: {
+        // TODO: Move all in-code text to here
         NAME: 'Audio',
         ConsentPrompt: {
             DESCRIPTION: `Access to your microphone is needed to perform automatic speaker testing, and for any tests involving the microphone. All tests are performed locally, and no data is shared.`,
