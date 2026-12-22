@@ -1,4 +1,5 @@
 import { type JSX } from 'react';
+import { DeviceDirections } from './constants';
 
 export default function Test ({ selections, scoreDevice }: SelectDevicesParams): JSX.Element {
     const userDevices: DeviceList = {};
@@ -25,9 +26,10 @@ export default function Test ({ selections, scoreDevice }: SelectDevicesParams):
         for (const deviceSelKey in audioInterfaceSel) {
             const deviceSel = audioInterfaceSel[deviceSelKey as keyof AudioInterface];
             const options: JSX.Element[] = [];
+            const isInput = deviceSel.direction === DeviceDirections.IN;
 
-            for (const userDeviceKey in userDevices) {
-                const userDevice = userDevices[userDeviceKey];
+            for (const userDeviceId of isInput ? inputs : outputs) {
+                const userDevice = userDevices[userDeviceId];
 
                 // rank devices. first encountered element of highest score set as default
                 const score = scoreDevice(userDevice.label);
@@ -42,7 +44,7 @@ export default function Test ({ selections, scoreDevice }: SelectDevicesParams):
             }
 
             selectors.push(
-                <label>
+                <label className={deviceSel.className}>
                     {deviceSel.label}
                     <select
                         value={deviceSel.value.deviceId}
@@ -56,7 +58,6 @@ export default function Test ({ selections, scoreDevice }: SelectDevicesParams):
     }
 
     // TODO: consider using groups??
-    // turn this into a for loop
     return (
         <div className='SelectDevices'>
             {selectors}
@@ -78,7 +79,9 @@ interface AudioDevice {
     value: MediaDeviceInfo;
     set: (newDevice: MediaDeviceInfo) => void;
     label: string;
-}
+    className: string;
+    direction: (typeof DeviceDirections)[keyof typeof DeviceDirections];
+};
 
 type DeviceList = Record<string, MediaDeviceInfo>;
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type JSX } from 'react';
-import type { KeyCode } from './logic/kbConstants';
+import type { KeyCode } from './logic/constants';
 import KBBuilder from './components/KBBuilder';
 import { States } from '../appConstants';
 import type { CommonParams } from '../App';
