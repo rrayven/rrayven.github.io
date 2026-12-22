@@ -1,79 +1,88 @@
-import { useEffect, useRef, type JSX } from 'react';
+import { type JSX } from 'react';
 
-export default function Test ({ automatic, selections }: SelectDevicesParams): JSX.Element {
-    const devices = useRef<DeviceList>({});
+export default function Test ({ selections, scoreDevice }: SelectDevicesParams): JSX.Element {
+    const userDevices: DeviceList = {};
+    const inputs: string[] = [];
+    const outputs: string[] = [];
 
-    useEffect(() => {
-        navigator.mediaDevices?.enumerateDevices().then(rawDevices => {
-            for (const device of rawDevices) {
-                devices.current[device.deviceId] = device;
+    navigator.mediaDevices?.enumerateDevices().then(rawDevices => {
+        for (const device of rawDevices) {
+            userDevices[device.deviceId] = device;
+
+            if (device.kind === 'audioinput') inputs.push(device.deviceId);
+            if (device.kind === 'audiooutput') outputs.push(device.deviceId);
+        }
+    }).catch(error => {
+        console.error(error);
+    });
+
+    const selectors: JSX.Element[] = [];
+    let topScore = Number.NEGATIVE_INFINITY;
+
+    // Sel means Selection (just using slang)
+    for (const interfaceSelKey in selections) {
+        const audioInterfaceSel = selections[interfaceSelKey as keyof Selections];
+        for (const deviceSelKey in audioInterfaceSel) {
+            const deviceSel = audioInterfaceSel[deviceSelKey as keyof AudioInterface];
+            const options: JSX.Element[] = [];
+
+            for (const userDeviceKey in userDevices) {
+                const userDevice = userDevices[userDeviceKey];
+
+                // rank devices. first encountered element of highest score set as default
+                const score = scoreDevice(userDevice.label);
+                if (score > topScore) {
+                    deviceSel.set(userDevice);
+                    topScore = score;
+                }
+
+                options.push(
+                    <option value={userDevice.deviceId}>{userDevice.label}</option>,
+                );
             }
-        }).catch(error => {
-            console.error(error);
-        });
-    }, []);
+
+            selectors.push(
+                <label>
+                    {deviceSel.label}
+                    <select
+                        value={deviceSel.value.deviceId}
+                        onChange={event => deviceSel.set(userDevices[event.target.value])}
+                    >
+                        {options}
+                    </select>
+                </label>,
+            );
+        }
+    }
 
     // TODO: consider using groups??
+    // turn this into a for loop
     return (
         <div className='SelectDevices'>
-            <label>
-                Laptop Speakers
-                <select
-                    value={selections.laptop.speaker.value.deviceId}
-                    onChange={event => selections.laptop.speaker.set(devices.current[event.target.value])}
-                />
-            </label>
-            {automatic
-                && (
-                    <label>
-                        Laptop Microphone
-                        <select
-                            value={selections.laptop.microphone.value.deviceId}
-                            onChange={event => selections.laptop.microphone.set(devices.current[event.target.value])}
-                        />
-                    </label>
-                )}
-            <label>
-                Headset Speakers
-                <select
-                    value={selections.headset.speaker.value.deviceId}
-                    onChange={event => selections.headset.speaker.set(devices.current[event.target.value])}
-                />
-            </label>
-            {automatic
-                && (
-                    <label>
-                        Headset Microphone
-                        <select
-                            value={selections.headset.microphone.value.deviceId}
-                            onChange={event => selections.headset.microphone.set(devices.current[event.target.value])}
-                        />
-                    </label>
-                )}
+            {selectors}
         </div>
     );
 }
-
-
-interface AudioInterface {
-    speaker: {
-        value: MediaDeviceInfo;
-        set: (newDevice: MediaDeviceInfo) => void;
-    };
-    microphone: {
-        value: MediaDeviceInfo;
-        set: (newDevice: MediaDeviceInfo) => void;
-    };
-};
 
 interface Selections {
     laptop: AudioInterface;
     headset: AudioInterface;
 }
 
+interface AudioInterface {
+    speaker: AudioDevice;
+    microphone: AudioDevice;
+};
+
+interface AudioDevice {
+    value: MediaDeviceInfo;
+    set: (newDevice: MediaDeviceInfo) => void;
+    label: string;
+}
+
 type DeviceList = Record<string, MediaDeviceInfo>;
 
 interface SelectDevicesParams {
-    automatic: boolean;
     selections: Selections;
+    scoreDevice: (label: string) => number;
 };
