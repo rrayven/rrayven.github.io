@@ -1,5 +1,5 @@
 import { type JSX } from 'react';
-import { DeviceDirections } from './constants';
+import { DeviceDirections } from '../constants';
 
 export default function Test ({ selections, scoreDevice }: SelectDevicesParams): JSX.Element {
     const userDevices: DeviceList = {};
