@@ -21,6 +21,7 @@ export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
             }).catch(console.error);
     }
 
+    // make this consent prompt only pop up when prompted
     return (
         <div className='Audio'>
             {consented === null && (

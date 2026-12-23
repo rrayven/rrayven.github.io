@@ -1,7 +1,7 @@
 import { type JSX } from 'react';
-import { DeviceDirections } from '../constants';
+import { DeviceTypes, type DeviceType } from '../constants';
 
-export default function Test ({ selections, scoreDevice }: SelectDevicesParams): JSX.Element {
+export default function SelectDevices ({ selections }: SelectDevicesParams): JSX.Element {
     const userDevices: DeviceList = {};
     const inputs: string[] = [];
     const outputs: string[] = [];
@@ -26,15 +26,15 @@ export default function Test ({ selections, scoreDevice }: SelectDevicesParams):
         for (const deviceSelKey in audioInterfaceSel) {
             const deviceSel = audioInterfaceSel[deviceSelKey as keyof AudioInterface];
             const options: JSX.Element[] = [];
-            const isInput = deviceSel.direction === DeviceDirections.IN;
+            const isInput = deviceSel.direction === DeviceTypes.MICROPHONE;
 
             for (const userDeviceId of isInput ? inputs : outputs) {
                 const userDevice = userDevices[userDeviceId];
 
                 // rank devices. first encountered element of highest score set as default
-                const score = scoreDevice(userDevice.label);
+                const score = deviceSel.scoreDevice(userDevice.label);
                 if (score > topScore) {
-                    deviceSel.set(userDevice);
+                    deviceSel.setDeviceInfo(userDevice);
                     topScore = score;
                 }
 
@@ -47,8 +47,8 @@ export default function Test ({ selections, scoreDevice }: SelectDevicesParams):
                 <label className={deviceSel.className}>
                     {deviceSel.label}
                     <select
-                        value={deviceSel.value.deviceId}
-                        onChange={event => deviceSel.set(userDevices[event.target.value])}
+                        value={deviceSel.deviceInfo?.deviceId}
+                        onChange={event => deviceSel.setDeviceInfo(userDevices[event.target.value])}
                     >
                         {options}
                     </select>
@@ -65,7 +65,7 @@ export default function Test ({ selections, scoreDevice }: SelectDevicesParams):
     );
 }
 
-interface Selections {
+export interface Selections {
     laptop: AudioInterface;
     headset: AudioInterface;
 }
@@ -75,17 +75,17 @@ interface AudioInterface {
     microphone: AudioDevice;
 };
 
-interface AudioDevice {
-    value: MediaDeviceInfo;
-    set: (newDevice: MediaDeviceInfo) => void;
+export interface AudioDevice {
+    deviceInfo: MediaDeviceInfo | null;
+    setDeviceInfo: (newDevice: MediaDeviceInfo) => void;
+    scoreDevice: (label: string) => number;
     label: string;
     className: string;
-    direction: (typeof DeviceDirections)[keyof typeof DeviceDirections];
+    direction: DeviceType;
 };
 
 type DeviceList = Record<string, MediaDeviceInfo>;
 
 interface SelectDevicesParams {
     selections: Selections;
-    scoreDevice: (label: string) => number;
 };
