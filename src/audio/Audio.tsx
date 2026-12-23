@@ -2,7 +2,7 @@ import { useRef, useState, type JSX } from 'react';
 import type { CommonParams } from '../App';
 import ConsentPrompt from './ConsentPrompt';
 import SmartTest from './smart-test/SmartTest';
-import BasicTest from './smart-test/SmartTest';
+import BasicTest from './basic-test/BasicTest';
 
 export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
     console.log(setCompletion);
