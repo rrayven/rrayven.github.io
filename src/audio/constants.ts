@@ -1,3 +1,5 @@
+import type { CommonParams } from '../App';
+
 export const DeviceTypes = {
     SPEAKER: 'speaker',
     MICROPHONE: 'microphone',
@@ -21,3 +23,6 @@ export const SelectorClasses = {
 
 export type DeviceType = (typeof DeviceTypes)[keyof typeof DeviceTypes];
 export type InterfaceType = (typeof InterfaceTypes)[keyof typeof InterfaceTypes];
+
+// for auto and manual test in smart-test
+export type InnerTestParams = { toggleIsAuto: () => void } & CommonParams;
