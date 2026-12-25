@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
-import type { InnerTestParams } from '../../constants';
+import type { InnerTestParams } from './Auto/Auto';
 
-export default function Manual ({ toggleIsAuto, setCompletion }: InnerTestParams): JSX.Element {
-    console.log(toggleIsAuto, setCompletion);
+export default function Manual ({ toggleIsAuto, setSubCompletion, selections }: InnerTestParams): JSX.Element {
+    void [toggleIsAuto, setSubCompletion, selections];
     return <></>;
 }

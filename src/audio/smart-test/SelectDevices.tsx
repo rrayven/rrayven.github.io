@@ -1,5 +1,5 @@
 import { type JSX } from 'react';
-import { DeviceTypes, type DeviceType } from '../constants';
+import { Devices, type Device, type Interface } from '../constants';
 
 export default function SelectDevices ({ selections }: SelectDevicesParams): JSX.Element {
     const userDevices: DeviceList = {};
@@ -26,7 +26,7 @@ export default function SelectDevices ({ selections }: SelectDevicesParams): JSX
         for (const deviceSelKey in audioInterfaceSel) {
             const deviceSel = audioInterfaceSel[deviceSelKey as keyof AudioInterface];
             const options: JSX.Element[] = [];
-            const isInput = deviceSel.direction === DeviceTypes.MICROPHONE;
+            const isInput = deviceSel.direction === Devices.MICROPHONE;
 
             for (const userDeviceId of isInput ? inputs : outputs) {
                 const userDevice = userDevices[userDeviceId];
@@ -65,23 +65,17 @@ export default function SelectDevices ({ selections }: SelectDevicesParams): JSX
     );
 }
 
-export interface Selections {
-    laptop: AudioInterface;
-    headset: AudioInterface;
-}
 
-interface AudioInterface {
-    speaker: AudioDevice;
-    microphone: AudioDevice;
-};
+export type Selections = Record<Interface, AudioInterface>;
 
+type AudioInterface = Record<Device, AudioDevice>;
 export interface AudioDevice {
     deviceInfo: MediaDeviceInfo | null;
     setDeviceInfo: (newDevice: MediaDeviceInfo) => void;
     scoreDevice: (label: string) => number;
     label: string;
     className: string;
-    direction: DeviceType;
+    direction: Device;
 };
 
 type DeviceList = Record<string, MediaDeviceInfo>;

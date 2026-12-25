@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { type InterfaceType, type DeviceType, InterfaceTypes, DeviceTypes } from '../../constants';
+import { type Interface, type Device, Interfaces, Devices } from '../../constants';
 import type { AudioDevice, Selections } from '../SelectDevices';
 
-function createScorer (audioInterface: InterfaceType, device: DeviceType): (label: string) => number {
+function createScorer (audioInterface: Interface, device: Device): (label: string) => number {
     return (label: string): number => {
         let score = 0;
         for (const scorer of scorers[audioInterface][device]) {
@@ -15,11 +15,11 @@ function createScorer (audioInterface: InterfaceType, device: DeviceType): (labe
 
 export default function useSelections (): Selections {
     const [deviceInfos, setDeviceInfos] = useState<SelectedStates>({
-        [InterfaceTypes.LAPTOP]: { [DeviceTypes.SPEAKER]: null, [DeviceTypes.MICROPHONE]: null },
-        [InterfaceTypes.HEADSET]: { [DeviceTypes.SPEAKER]: null, [DeviceTypes.MICROPHONE]: null },
+        [Interfaces.LAPTOP]: { [Devices.SPEAKER]: null, [Devices.MICROPHONE]: null },
+        [Interfaces.HEADSET]: { [Devices.SPEAKER]: null, [Devices.MICROPHONE]: null },
     });
 
-    function createAudioDevice (interfaceType: InterfaceType, deviceType: DeviceType, label: string): AudioDevice {
+    function createAudioDevice (interfaceType: Interface, deviceType: Device, label: string): AudioDevice {
         return {
             deviceInfo: deviceInfos[interfaceType][deviceType],
             setDeviceInfo: (newInfo: MediaDeviceInfo): void => {
@@ -28,48 +28,48 @@ export default function useSelections (): Selections {
                 setDeviceInfos(newInfos);
             },
             label,
-            className: (interfaceType === InterfaceTypes.LAPTOP ? 'Laptop' : 'Headset') + deviceType === DeviceTypes.SPEAKER ? ' Speaker' : ' Headset',
+            className: (interfaceType === Interfaces.LAPTOP ? 'Laptop' : 'Headset') + deviceType === Devices.SPEAKER ? ' Speaker' : ' Headset',
             direction: deviceType,
             scoreDevice: createScorer(interfaceType, deviceType),
         };
     }
 
     return {
-        [InterfaceTypes.LAPTOP]: {
-            [DeviceTypes.SPEAKER]: createAudioDevice(InterfaceTypes.LAPTOP, DeviceTypes.SPEAKER, 'Laptop speakers'),
-            [DeviceTypes.MICROPHONE]: createAudioDevice(InterfaceTypes.LAPTOP, DeviceTypes.MICROPHONE, 'Headset microphone'),
+        [Interfaces.LAPTOP]: {
+            [Devices.SPEAKER]: createAudioDevice(Interfaces.LAPTOP, Devices.SPEAKER, 'Laptop speakers'),
+            [Devices.MICROPHONE]: createAudioDevice(Interfaces.LAPTOP, Devices.MICROPHONE, 'Headset microphone'),
         },
-        [InterfaceTypes.HEADSET]: {
-            [DeviceTypes.SPEAKER]: createAudioDevice(InterfaceTypes.HEADSET, DeviceTypes.SPEAKER, 'Headset speakers'),
-            [DeviceTypes.MICROPHONE]: createAudioDevice(InterfaceTypes.HEADSET, DeviceTypes.MICROPHONE, 'Headset microphone'),
+        [Interfaces.HEADSET]: {
+            [Devices.SPEAKER]: createAudioDevice(Interfaces.HEADSET, Devices.SPEAKER, 'Headset speakers'),
+            [Devices.MICROPHONE]: createAudioDevice(Interfaces.HEADSET, Devices.MICROPHONE, 'Headset microphone'),
         },
     };
 }
 
 // TODO check laptop/headset device labels to fill this out
 export const scorers = {
-    [InterfaceTypes.LAPTOP]: {
-        [DeviceTypes.SPEAKER]: [
+    [Interfaces.LAPTOP]: {
+        [Devices.SPEAKER]: [
             {
                 score: 2,
                 regex: /fdafd/gm,
             },
         ],
-        [DeviceTypes.MICROPHONE]: [
+        [Devices.MICROPHONE]: [
             {
                 score: 2,
                 regex: /fdafd/gm,
             },
         ],
     },
-    [InterfaceTypes.HEADSET]: {
-        [DeviceTypes.SPEAKER]: [
+    [Interfaces.HEADSET]: {
+        [Devices.SPEAKER]: [
             {
                 score: 2,
                 regex: /fdafd/gm,
             },
         ],
-        [DeviceTypes.MICROPHONE]: [
+        [Devices.MICROPHONE]: [
             {
                 score: 2,
                 regex: /fdafd/gm,
@@ -78,4 +78,4 @@ export const scorers = {
     },
 };
 
-type SelectedStates = Record<InterfaceType, Record<DeviceType, MediaDeviceInfo | null>>;
+type SelectedStates = Record<Interface, Record<Device, MediaDeviceInfo | null>>;

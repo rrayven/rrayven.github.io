@@ -1,14 +1,14 @@
-import type { CommonParams } from '../App';
-
-export const DeviceTypes = {
-    SPEAKER: 'speaker',
-    MICROPHONE: 'microphone',
+export const Devices = {
+    SPEAKER: 'SPEAKERS',
+    MICROPHONE: 'MICROPHONE',
 } as const;
 
-export const InterfaceTypes = {
-    LAPTOP: 'laptop',
-    HEADSET: 'headset',
+export const Interfaces = {
+    LAPTOP: 'Laptop',
+    HEADSET: 'Headset',
 } as const;
+
+export type DeviceMap<T> = Record<Interface, Record<Device, T>>;
 
 export const SelectorClasses = {
     Laptop: {
@@ -19,10 +19,7 @@ export const SelectorClasses = {
         SPEAKERS: 'Headset Speakers',
         MICROPHONE: 'Headset Microphone',
     },
-} as const;
+} as const satisfies DeviceMap<string>;
 
-export type DeviceType = (typeof DeviceTypes)[keyof typeof DeviceTypes];
-export type InterfaceType = (typeof InterfaceTypes)[keyof typeof InterfaceTypes];
-
-// for auto and manual test in smart-test
-export type InnerTestParams = { toggleIsAuto: () => void } & CommonParams;
+export type Device = (typeof Devices)[keyof typeof Devices];
+export type Interface = (typeof Interfaces)[keyof typeof Interfaces];
