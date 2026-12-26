@@ -15,8 +15,8 @@ function createScorer (audioInterface: Interface, device: Device): (label: strin
 
 export default function useSelections (): Selections {
     const [deviceInfos, setDeviceInfos] = useState<SelectedStates>({
-        [Interfaces.LAPTOP]: { [Devices.SPEAKER]: null, [Devices.MICROPHONE]: null },
-        [Interfaces.HEADSET]: { [Devices.SPEAKER]: null, [Devices.MICROPHONE]: null },
+        [Interfaces.LAPTOP]: { [Devices.SPEAKERS]: null, [Devices.MICROPHONE]: null },
+        [Interfaces.HEADSET]: { [Devices.SPEAKERS]: null, [Devices.MICROPHONE]: null },
     });
 
     function createAudioDevice (interfaceType: Interface, deviceType: Device, label: string): AudioDevice {
@@ -28,7 +28,7 @@ export default function useSelections (): Selections {
                 setDeviceInfos(newInfos);
             },
             label,
-            className: (interfaceType === Interfaces.LAPTOP ? 'Laptop' : 'Headset') + deviceType === Devices.SPEAKER ? ' Speaker' : ' Headset',
+            className: (interfaceType === Interfaces.LAPTOP ? 'Laptop' : 'Headset') + deviceType === Devices.SPEAKERS ? ' Speaker' : ' Headset',
             direction: deviceType,
             scoreDevice: createScorer(interfaceType, deviceType),
         };
@@ -36,11 +36,11 @@ export default function useSelections (): Selections {
 
     return {
         [Interfaces.LAPTOP]: {
-            [Devices.SPEAKER]: createAudioDevice(Interfaces.LAPTOP, Devices.SPEAKER, 'Laptop speakers'),
+            [Devices.SPEAKERS]: createAudioDevice(Interfaces.LAPTOP, Devices.SPEAKERS, 'Laptop speakers'),
             [Devices.MICROPHONE]: createAudioDevice(Interfaces.LAPTOP, Devices.MICROPHONE, 'Headset microphone'),
         },
         [Interfaces.HEADSET]: {
-            [Devices.SPEAKER]: createAudioDevice(Interfaces.HEADSET, Devices.SPEAKER, 'Headset speakers'),
+            [Devices.SPEAKERS]: createAudioDevice(Interfaces.HEADSET, Devices.SPEAKERS, 'Headset speakers'),
             [Devices.MICROPHONE]: createAudioDevice(Interfaces.HEADSET, Devices.MICROPHONE, 'Headset microphone'),
         },
     };
@@ -49,7 +49,7 @@ export default function useSelections (): Selections {
 // TODO check laptop/headset device labels to fill this out
 export const scorers = {
     [Interfaces.LAPTOP]: {
-        [Devices.SPEAKER]: [
+        [Devices.SPEAKERS]: [
             {
                 score: 2,
                 regex: /fdafd/gm,
@@ -63,7 +63,7 @@ export const scorers = {
         ],
     },
     [Interfaces.HEADSET]: {
-        [Devices.SPEAKER]: [
+        [Devices.SPEAKERS]: [
             {
                 score: 2,
                 regex: /fdafd/gm,

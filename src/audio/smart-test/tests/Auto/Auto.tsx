@@ -28,11 +28,11 @@ export default function Auto ({ toggleIsAuto, setSubCompletion, selections }: In
 
 const initResults: Results = {
     [Interfaces.LAPTOP]: {
-        [Devices.SPEAKER]: States.UNKNOWN,
+        [Devices.SPEAKERS]: States.UNKNOWN,
         [Devices.MICROPHONE]: States.UNKNOWN,
     },
     [Interfaces.HEADSET]: {
-        [Devices.SPEAKER]: States.UNKNOWN,
+        [Devices.SPEAKERS]: States.UNKNOWN,
         [Devices.MICROPHONE]: States.UNKNOWN,
     },
 };

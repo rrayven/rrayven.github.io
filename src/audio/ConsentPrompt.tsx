@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import Translations from '../translations/enUS';
 
-export default function ConsentPrompt ({ deny, getConsent }: MicPromptParams): JSX.Element {
+export default function ConsentPrompt ({ deny, getConsent }: ConsentPromptParams): JSX.Element {
     return (
         <div className='ConsentPrompt'>
             <p className='Description'>
@@ -17,7 +17,7 @@ export default function ConsentPrompt ({ deny, getConsent }: MicPromptParams): J
     );
 }
 
-interface MicPromptParams {
+interface ConsentPromptParams {
     deny: () => void;
     getConsent: () => void;
 }
