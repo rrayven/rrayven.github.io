@@ -1,13 +1,14 @@
-import { useRef, useState, type JSX } from 'react';
+import { use, useRef, useState, type JSX } from 'react';
 import type { CommonParams } from '../App';
 import ConsentPrompt from './ConsentPrompt';
-import SmartTest from './smart-test/SmartTest';
-import BasicTest from './basic-test/BasicTest';
+import MicfulTest from './with-mic/MicfulTest';
+import MiclessTest from './no-mic/MiclessTest';
+import { SetCompletion } from './SetCompletion';
 
 export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
-    console.log(setCompletion);
     const [consented, setConsented] = useState<boolean | null>(null);
     const stream = useRef<MediaStream>(null);
+    use(SetCompletion);
 
     function deny (): void {
         setConsented(false);
@@ -23,11 +24,13 @@ export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
 
     // make this consent prompt only pop up when prompted
     return (
-        <div className='Audio'>
-            {consented === null && (
-                <ConsentPrompt deny={deny} getConsent={getConsent} />
-            )}
-            {consented ? <SmartTest setCompletion={setCompletion} /> : <BasicTest setCompletion={setCompletion} />}
-        </div>
+        <SetCompletion value={setCompletion}>
+            <div className='Audio'>
+                {consented === null && (
+                    <ConsentPrompt deny={deny} getConsent={getConsent} />
+                )}
+                {consented ? <MicfulTest /> : <MiclessTest />}
+            </div>
+        </SetCompletion>
     );
 }

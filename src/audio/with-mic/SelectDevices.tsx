@@ -69,6 +69,8 @@ export default function SelectDevices ({ selections }: SelectDevicesParams): JSX
 export type Selections = Record<Interface, AudioInterface>;
 
 type AudioInterface = Record<Device, AudioDevice>;
+type DeviceList = Record<string, MediaDeviceInfo>;
+
 export interface AudioDevice {
     deviceInfo: MediaDeviceInfo | null;
     setDeviceInfo: (newDevice: MediaDeviceInfo) => void;
@@ -77,8 +79,6 @@ export interface AudioDevice {
     className: string;
     direction: Device;
 };
-
-type DeviceList = Record<string, MediaDeviceInfo>;
 
 interface SelectDevicesParams {
     selections: Selections;

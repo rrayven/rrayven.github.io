@@ -1,4 +1,9 @@
-const WIDTHS = {
+export type KeyCode = (typeof KEYCODE)[keyof typeof KEYCODE];
+export type Width = typeof WIDTHS[keyof typeof WIDTHS];
+export type Height = typeof HEIGHTS[keyof typeof HEIGHTS];
+
+
+export const WIDTHS = {
     STANDARD: 'STANDARD',
     SHIFT: 'SHIFT',
     CAPS: 'CAPS',
@@ -8,14 +13,10 @@ const WIDTHS = {
     SPACE: 'SPACE',
 } as const;
 
-const HEIGHTS = {
+export const HEIGHTS = {
     STANDARD: 'STANDARD',
     HALF: 'HALF',
 } as const;
-
-export { WIDTHS, HEIGHTS };
-export type Width = typeof WIDTHS[keyof typeof WIDTHS];
-export type Height = typeof HEIGHTS[keyof typeof HEIGHTS];
 
 export const KEYCODE = {
     KEY_A: 'KeyA',
@@ -124,5 +125,3 @@ export const KEYCODE = {
     NUMPAD_DECIMAL: 'NumpadDecimal',
     NUMPAD_ENTER: 'NumpadEnter',
 } as const;
-
-export type KeyCode = (typeof KEYCODE)[keyof typeof KEYCODE];

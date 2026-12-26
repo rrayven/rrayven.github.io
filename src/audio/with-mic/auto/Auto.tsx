@@ -1,9 +1,9 @@
 import { useState, type JSX } from 'react';
-import { Devices, Interfaces, type DeviceMap } from '../../../constants';
-import { States, type State } from '../../../../appConstants';
+import { Devices, Interfaces, type DeviceMap } from '../../constants';
+import { States, type State } from '../../../appConstants';
 import ViewResults from './ViewResults';
 import StartTest from './StartTest';
-import type { Selections } from '../../SelectDevices';
+import type { Selections } from '../SelectDevices';
 
 export default function Auto ({ toggleIsAuto, setSubCompletion, selections }: InnerTestParams): JSX.Element {
     const [results, setResults] = useState<Results | null>(null);

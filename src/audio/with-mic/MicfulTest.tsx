@@ -1,13 +1,11 @@
 import { useState, type JSX } from 'react';
-import type { CommonParams } from '../../App';
 import SelectDevices from './SelectDevices';
 import useSelections from './hooks/useSelections';
-import Manual from './tests/Manual';
-import Auto from './tests/Auto/Auto';
+import Manual from './manual/Manual';
+import Auto from './auto/Auto';
 
 // TODO rename this since only the auto test is the smart one
-export default function SmartTest ({ setCompletion }: CommonParams): JSX.Element {
-    void setCompletion;
+export default function MicfulTest (): JSX.Element {
     const [isAuto, setIsAuto] = useState(true);
     const selections = useSelections();
 

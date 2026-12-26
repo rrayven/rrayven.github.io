@@ -3,22 +3,18 @@ import type { KeyCode } from './logic/constants';
 import KBBuilder from './components/KBBuilder';
 import { States } from '../appConstants';
 import type { CommonParams } from '../App';
-import genSpec from './logic/lenovo-spec';
-
-export type Keys = Set<KeyCode>;
+import genSpec from './logic/lenovo-t14-e14-spec';
 
 export default function Keyboard ({ setCompletion }: CommonParams): JSX.Element {
     const kbRef = useRef<HTMLDivElement>(null);
     const visible = useRef(false);
 
     const keys = useRef<Keys>(new Set());
-    /* eslint-disable react-x/use-state */
-    const [pressed, setPressedState] = useState<Keys>(() => new Set());
-    const [held, setHeldState] = useState<Keys>(() => new Set());
-    /* eslint-enable react-x/use-state */
+    const [pressed, setPressed] = useState<Keys>(() => new Set());
+    const [held, setHeld] = useState<Keys>(() => new Set());
 
-    const setPressed = (key: KeyCode, pressed = true): void => {
-        setPressedState((previous: Keys): Keys => {
+    const setKeyPressed = (key: KeyCode, pressed = true): void => {
+        setPressed((previous: Keys): Keys => {
             const next = new Set(previous);
 
             if (pressed) next.add(key);
@@ -38,8 +34,8 @@ export default function Keyboard ({ setCompletion }: CommonParams): JSX.Element 
         keys.current.add(key);
     };
 
-    const setHeld = (key: KeyCode, held = true): void => {
-        setHeldState((previous: Keys): Keys => {
+    const setKeyHeld = (key: KeyCode, held = true): void => {
+        setHeld((previous: Keys): Keys => {
             const next = new Set(previous);
 
             if (held) next.add(key);
@@ -66,8 +62,8 @@ export default function Keyboard ({ setCompletion }: CommonParams): JSX.Element 
             const code = e.code as KeyCode;
             if (!visible.current || !keys.current.has(code)) return;
 
-            setPressed(code);
-            setHeld(code);
+            setKeyPressed(code);
+            setKeyHeld(code);
 
             e.stopPropagation();
         };
@@ -76,7 +72,7 @@ export default function Keyboard ({ setCompletion }: CommonParams): JSX.Element 
             const code = e.code as KeyCode;
             if (!keys.current.has(code)) return;
 
-            setHeld(code, false);
+            setKeyHeld(code, false);
         };
 
         window.addEventListener('keydown', onKeyDown);
@@ -96,4 +92,5 @@ export default function Keyboard ({ setCompletion }: CommonParams): JSX.Element 
     );
 }
 
+export type Keys = Set<KeyCode>;
 export type RegisterKey = (key: KeyCode) => void;

@@ -1,6 +1,6 @@
 import { useState, type JSX } from 'react';
 import type { Results } from './Auto';
-import { States, type State } from '../../../../appConstants';
+import { States, type State } from '../../../appConstants';
 
 export default function Results ({ restart, results, setSubCompletion }: ViewResultsParams): JSX.Element {
     const [detailed, setDetailed] = useState(false);
