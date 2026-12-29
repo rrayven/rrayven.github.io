@@ -26,8 +26,9 @@ export default function SelectDevices ({ selections }: SelectDevicesParams): JSX
         for (const deviceSelKey in audioInterfaceSel) {
             const deviceSel = audioInterfaceSel[deviceSelKey as keyof AudioInterface];
             const options: JSX.Element[] = [];
-            const isInput = deviceSel.direction === Devices.MICROPHONE;
+            const isInput = deviceSelKey === Devices.MICROPHONE;
 
+            // set defaults
             for (const userDeviceId of isInput ? inputs : outputs) {
                 const userDevice = userDevices[userDeviceId];
 
@@ -77,7 +78,6 @@ export interface AudioDevice {
     scoreDevice: (label: string) => number;
     label: string;
     className: string;
-    direction: Device;
 };
 
 interface SelectDevicesParams {

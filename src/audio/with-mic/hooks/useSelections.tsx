@@ -14,10 +14,7 @@ function createScorer (audioInterface: Interface, device: Device): (label: strin
 }
 
 export default function useSelections (): Selections {
-    const [deviceInfos, setDeviceInfos] = useState<SelectedStates>({
-        [Interfaces.LAPTOP]: { [Devices.SPEAKERS]: null, [Devices.MICROPHONE]: null },
-        [Interfaces.HEADSET]: { [Devices.SPEAKERS]: null, [Devices.MICROPHONE]: null },
-    });
+    const [deviceInfos, setDeviceInfos] = useState<SelectedStates>(initSelections);
 
     function createAudioDevice (interfaceType: Interface, deviceType: Device, label: string): AudioDevice {
         return {
@@ -29,7 +26,6 @@ export default function useSelections (): Selections {
             },
             label,
             className: (interfaceType === Interfaces.LAPTOP ? 'Laptop' : 'Headset') + deviceType === Devices.SPEAKERS ? ' Speaker' : ' Headset',
-            direction: deviceType,
             scoreDevice: createScorer(interfaceType, deviceType),
         };
     }
@@ -46,8 +42,13 @@ export default function useSelections (): Selections {
     };
 }
 
+const initSelections = {
+    [Interfaces.LAPTOP]: { [Devices.SPEAKERS]: null, [Devices.MICROPHONE]: null },
+    [Interfaces.HEADSET]: { [Devices.SPEAKERS]: null, [Devices.MICROPHONE]: null },
+};
+
 // TODO check laptop/headset device labels to fill this out
-export const scorers = {
+const scorers = {
     [Interfaces.LAPTOP]: {
         [Devices.SPEAKERS]: [
             {
