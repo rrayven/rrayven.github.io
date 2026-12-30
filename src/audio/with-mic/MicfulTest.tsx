@@ -16,13 +16,14 @@ export default function MicfulTest ({ setSubCompletion }: GeneralTestParams): JS
 
     return (
         <div className='SmartTest'>
-            <SelectDevices selections={selections} />
-            {
-                isAuto
-                    ? <Auto toggleIsAuto={toggleIsAuto} setSubCompletion={setSubCompletion} />
-                    : <Manual toggleIsAuto={toggleIsAuto} setSubCompletion={setSubCompletion} />
-            }
-            <SelectionsContext value={selections}></SelectionsContext>
+            <SelectionsContext value={selections}>
+                <SelectDevices selections={selections} />
+                {
+                    isAuto
+                        ? <Auto toggleIsAuto={toggleIsAuto} setSubCompletion={setSubCompletion} />
+                        : <Manual toggleIsAuto={toggleIsAuto} setSubCompletion={setSubCompletion} />
+                }
+            </SelectionsContext>
         </div>
     );
 }

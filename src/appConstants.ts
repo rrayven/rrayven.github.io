@@ -1,3 +1,5 @@
+import type React from 'react';
+
 export interface Completion {
     Audio: CompletionValue;
     Camera: CompletionValue;
@@ -25,3 +27,5 @@ export const States = {
 
 export type State = typeof States[keyof typeof States];
 export type Section = keyof Completion;
+
+export type SetState<T> = React.Dispatch<React.SetStateAction<T>>;

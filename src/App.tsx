@@ -40,7 +40,7 @@ const initCompletion: Completion = {
 };
 
 export interface CommonParams {
-    setCompletion: (state: State) => void;
+    setCompletion: SetCompletion;
 }
 
-export type SetSectionCompletion = (state: State) => void;
+export type SetCompletion = (state: State) => void;

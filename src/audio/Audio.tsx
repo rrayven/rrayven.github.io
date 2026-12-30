@@ -1,5 +1,5 @@
 import { useRef, useState, type JSX } from 'react';
-import type { CommonParams } from '../App';
+import type { CommonParams, SetCompletion } from '../App';
 import ConsentPrompt from './ConsentPrompt';
 import MicfulTest from './with-mic/MicfulTest';
 import MiclessTest from './no-mic/MiclessTest';
@@ -10,14 +10,7 @@ export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
     const [consented, setConsented] = useState<boolean | null>(null);
     const stream = useRef<MediaStream>(null);
 
-    if (audioCompletion.general === States.PASSED) {
-        if (audioCompletion.ports === States.PASSED) setCompletion(States.PASSED);
-        else setCompletion(States.PARTIAL);
-    } else if (audioCompletion.ports === States.PASSED) setCompletion(States.PARTIAL);
-    else if (
-        audioCompletion.general === States.FAILED
-        && audioCompletion.ports === States.FAILED
-    ) setCompletion(States.FAILED);
+    updateCompletion(audioCompletion, setCompletion);
 
     function deny (): void {
         setConsented(false);
@@ -37,17 +30,17 @@ export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
         );
     }
 
-    // probably will need to move consented checking/switching to separate variables n whatnot
+    function getInner (): JSX.Element {
+        switch (consented) {
+            case (null): return <ConsentPrompt deny={deny} getConsent={getConsent} />;
+            case (true): return <MicfulTest setSubCompletion={createSetSubCompletion(SubSections.GENERAL)} />;
+            case (false): return <MiclessTest setSubCompletion={createSetSubCompletion(SubSections.GENERAL)} />;
+        }
+    }
+
     return (
         <div className='Audio'>
-            {consented === null && (
-                <ConsentPrompt deny={deny} getConsent={getConsent} />
-            )}
-            {
-                consented
-                    ? <MicfulTest setSubCompletion={createSetSubCompletion(SubSections.GENERAL)} />
-                    : <MiclessTest setSubCompletion={createSetSubCompletion(SubSections.GENERAL)} />
-            }
+            {getInner()}
         </div>
     );
 }
@@ -64,3 +57,15 @@ const initCompletion: AudioCompletion = {
 
 type SubSection = typeof SubSections[keyof typeof SubSections];
 type AudioCompletion = Record<SubSection, State>;
+
+function updateCompletion (audioCompletion: AudioCompletion, setCompletion: SetCompletion): void {
+    // update section completion from subcompletions
+    if (audioCompletion.general === States.PASSED) {
+        if (audioCompletion.ports === States.PASSED) setCompletion(States.PASSED);
+        else setCompletion(States.PARTIAL);
+    } else if (audioCompletion.ports === States.PASSED) setCompletion(States.PARTIAL);
+    else if (
+        audioCompletion.general === States.FAILED
+        && audioCompletion.ports === States.FAILED
+    ) setCompletion(States.FAILED);
+}
