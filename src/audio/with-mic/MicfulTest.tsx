@@ -4,7 +4,7 @@ import useSelections from './useSelections';
 import Manual from './manual/Manual';
 import Auto from './auto/Auto';
 import type { State } from '../../appConstants';
-import { SelectionsContext } from './selectionsContext';
+import { SelectionsContext } from './contexts';
 
 export default function MicfulTest ({ setSubCompletion }: GeneralTestParams): JSX.Element {
     const [isAuto, setIsAuto] = useState(true);

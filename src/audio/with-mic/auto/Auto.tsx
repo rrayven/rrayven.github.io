@@ -1,14 +1,19 @@
-import { useState, type JSX } from 'react';
+import { use, useState, type JSX } from 'react';
 import { Devices, Interfaces, type DeviceMap } from '../../constants';
 import { States, type State } from '../../../appConstants';
 import ViewResults from './ViewResults';
+import runTest from './runTest';
+import { SelectionsContext, StreamContext } from '../contexts';
 
 export default function Auto ({ toggleIsAuto, setSubCompletion }: InnerTestParams): JSX.Element {
     const [results, setResults] = useState<Results | null>(null);
+    const selections = use(SelectionsContext);
+    const stream = use(StreamContext);
 
     function start (): void {
         setResults(initResults);
-        // start test
+        if (selections !== null && stream?.current)
+            runTest(selections, stream.current, setResults);
     }
 
     return (
@@ -27,12 +32,12 @@ const initResults: Results = {
         [Devices.MICROPHONE]: States.UNKNOWN,
     },
     [Interfaces.HEADSET]: {
-        [Devices.SPEAKERS]: States.UNKNOWN,
+        [Devices.SPEAKERS]: null,
         [Devices.MICROPHONE]: States.UNKNOWN,
     },
 };
 
-export type Results = DeviceMap<State>;
+export type Results = DeviceMap<State | null>;
 
 export interface InnerTestParams {
     toggleIsAuto: () => void;

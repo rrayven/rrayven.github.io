@@ -4,6 +4,7 @@ import ConsentPrompt from './ConsentPrompt';
 import MicfulTest from './with-mic/MicfulTest';
 import MiclessTest from './no-mic/MiclessTest';
 import { States, type State } from '../appConstants';
+import { StreamContext } from './with-mic/contexts';
 
 export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
     const [audioCompletion, setAudioCompletion] = useState<AudioCompletion>(initCompletion);
@@ -33,7 +34,13 @@ export default function Audio ({ setCompletion }: CommonParams): JSX.Element {
     function getInner (): JSX.Element {
         switch (consented) {
             case (null): return <ConsentPrompt deny={deny} getConsent={getConsent} />;
-            case (true): return <MicfulTest setSubCompletion={createSetSubCompletion(SubSections.GENERAL)} />;
+            case (true): {
+                return (
+                    <StreamContext value={stream}>
+                        <MicfulTest setSubCompletion={createSetSubCompletion(SubSections.GENERAL)} />
+                    </StreamContext>
+                );
+            }
             case (false): return <MiclessTest setSubCompletion={createSetSubCompletion(SubSections.GENERAL)} />;
         }
     }
