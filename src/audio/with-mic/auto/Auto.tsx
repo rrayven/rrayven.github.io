@@ -1,12 +1,13 @@
-import { useState, type JSX } from 'react';
+import { use, useState, type JSX } from 'react';
 import { Devices, Interfaces, type DeviceMap } from '../../constants';
 import { States, type State } from '../../../appConstants';
 import ViewResults from './ViewResults';
 import StartTest from './StartTest';
-import type { Selections } from '../SelectDevices';
+import { SelectionsContext } from '../selectionsContext';
 
-export default function Auto ({ toggleIsAuto, setSubCompletion, selections }: InnerTestParams): JSX.Element {
+export default function Auto ({ toggleIsAuto, setSubCompletion }: InnerTestParams): JSX.Element {
     const [results, setResults] = useState<Results | null>(null);
+    const selections = use(SelectionsContext);
 
     function start (): void {
         setResults(initResults);
@@ -42,5 +43,4 @@ export type Results = DeviceMap<State>;
 export interface InnerTestParams {
     toggleIsAuto: () => void;
     setSubCompletion: (state: State) => void;
-    selections: Selections;
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { type Interface, type Device, Interfaces, Devices } from '../../constants';
-import type { AudioDevice, Selections } from '../SelectDevices';
+import { type Interface, type Device, Interfaces, Devices } from '../constants';
+import type { AudioDevice, Selections } from './SelectDevices';
 
 function createScorer (audioInterface: Interface, device: Device): (label: string) => number {
     return (label: string): number => {

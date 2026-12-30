@@ -1,13 +1,11 @@
-import { createContext, useState, type JSX } from 'react';
-import SelectDevices, { type Selections } from './SelectDevices';
-import useSelections from './hooks/useSelections';
+import { useState, type JSX } from 'react';
+import SelectDevices from './SelectDevices';
+import useSelections from './useSelections';
 import Manual from './manual/Manual';
 import Auto from './auto/Auto';
 import type { State } from '../../appConstants';
+import { SelectionsContext } from './selectionsContext';
 
-const SelectionsContext = createContext<Selections | null>(null);
-
-// TODO rename this since only the auto test is the smart one
 export default function MicfulTest ({ setSubCompletion }: GeneralTestParams): JSX.Element {
     const [isAuto, setIsAuto] = useState(true);
     const selections = useSelections();
@@ -18,13 +16,13 @@ export default function MicfulTest ({ setSubCompletion }: GeneralTestParams): JS
 
     return (
         <div className='SmartTest'>
-            <SelectionsContext value={selections}></SelectionsContext>
             <SelectDevices selections={selections} />
             {
                 isAuto
-                    ? <Auto toggleIsAuto={toggleIsAuto} setSubCompletion={setSubCompletion} selections={selections} />
-                    : <Manual toggleIsAuto={toggleIsAuto} setSubCompletion={setSubCompletion} selections={selections} />
+                    ? <Auto toggleIsAuto={toggleIsAuto} setSubCompletion={setSubCompletion} />
+                    : <Manual toggleIsAuto={toggleIsAuto} setSubCompletion={setSubCompletion} />
             }
+            <SelectionsContext value={selections}></SelectionsContext>
         </div>
     );
 }
